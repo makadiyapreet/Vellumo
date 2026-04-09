@@ -1,0 +1,173 @@
+.cellWrapper {
+  position: relative;
+}
+
+.weekNum {
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+  animation: cellFadeUp 0.3s ease both;
+  animation-delay: var(--delay, 0ms);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cell:hover:not(.otherMonth) {
+  background: var(--accent-light);
+  transform: scale(1.04);
+}
+
+.num {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+.otherMonth {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+.otherMonth .num {
+  color: var(--text-muted);
+}
+
+.weekend .num {
+  color: var(--accent);
+}
+
+.today {
+  animation: cellFadeUp 0.3s ease both, todayPulse 2.5s ease-in-out 0.5s infinite;
+  animation-delay: var(--delay, 0ms), 0.5s;
+}
+
+.today::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.today .num {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.selectable:hover {
+  background: var(--accent-light);
+}
+
+.rangePill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  background: var(--range-bg);
+  border-top: 1px solid var(--range-border);
+  border-bottom: 1px solid var(--range-border);
+  z-index: 0;
+  border-radius: 0;
+}
+
+.start .rangePill {
+  border-radius: 999px 0 0 999px;
+  left: 4px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.end .rangePill {
+  border-radius: 0 999px 999px 0;
+  right: 4px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.start.end .rangePill {
+  border-radius: 999px;
+  left: 4px;
+  right: 4px;
+  background: var(--accent);
+}
+
+.start .num,
+.end .num {
+  color: white;
+  z-index: 1;
+  font-weight: 700;
+}
+
+.dot {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: 2;
+}
+
+.sticker {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 10px;
+  z-index: 2;
+}
+
+.tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-primary);
+  color: var(--card-bg);
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.cell:hover .tooltip {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .cell {
+    height: 36px;
+  }
+
+  .num {
+    font-size: 12px;
+  }
+}

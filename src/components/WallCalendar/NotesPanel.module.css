@@ -1,0 +1,305 @@
+.panel {
+  width: var(--notes-w);
+  flex-shrink: 0;
+  background: var(--card-section-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  padding: 16px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.titleActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #7c3aed);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--t-fast), opacity var(--t-fast);
+  flex-shrink: 0;
+}
+
+.aiBtn:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.aiBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.exportBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--border);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-fast);
+}
+
+.exportBtn:hover {
+  background: var(--border-strong);
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tab {
+  flex: 1;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.activeTab {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.tabMeta {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.noteAreaWrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.marginLine {
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--notes-margin-line);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 12px 8px 36px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--text-primary);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent calc(1.85em - 1px),
+    var(--notes-rule-line) calc(1.85em - 1px),
+    var(--notes-rule-line) 1.85em
+  );
+  background-attachment: local;
+}
+
+.textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.noteFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px 8px;
+  min-height: 24px;
+}
+
+.saved {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  animation: savedPop 1.6s ease forwards;
+}
+
+.chars {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.charsWarn {
+  color: #dc2626;
+}
+
+.quickSelect {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.quickLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quickBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.qBtn {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.qBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.holidayWidget {
+  margin: 0 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  border: 1px solid var(--accent-medium);
+}
+
+.holidayIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.holidayInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.holidayLabel {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.holidayName {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.holidayDays {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.toolBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--t-fast);
+  color: var(--text-secondary);
+}
+
+.toolBtn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .panel {
+    width: 100%;
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+}

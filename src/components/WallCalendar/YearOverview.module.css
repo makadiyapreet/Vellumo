@@ -1,0 +1,123 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.2);
+  animation: modalIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--border);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-fast);
+}
+
+.closeBtn:hover {
+  background: var(--border-strong);
+}
+
+.monthsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.miniMonth {
+  background: var(--card-section-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  text-align: left;
+  width: 100%;
+}
+
+.miniMonth:hover {
+  border-color: var(--m-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.miniHeader {
+  margin-bottom: 6px;
+}
+
+.miniName {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--m-accent);
+  letter-spacing: 0.08em;
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+}
+
+.miniDay {
+  font-size: 8px;
+  text-align: center;
+  padding: 1px 0;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.miniOther {
+  opacity: 0.3;
+}
+
+.miniToday {
+  background: var(--m-accent);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .monthsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

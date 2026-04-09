@@ -1,0 +1,77 @@
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  animation: badgeIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.inside {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  white-space: nowrap;
+}
+
+.floating {
+  background: var(--card-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin: 8px auto;
+  max-width: fit-content;
+}
+
+.icon {
+  font-size: 14px;
+}
+
+.arrow {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.inside .meta {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.floating .arrow {
+  color: var(--text-muted);
+}
+
+.floating .meta {
+  color: var(--text-secondary);
+}
+
+.clear {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-fast);
+}
+
+.clear:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.floating .clear {
+  background: var(--border);
+  color: var(--text-secondary);
+}

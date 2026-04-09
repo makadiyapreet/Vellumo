@@ -1,0 +1,33 @@
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card {
+  width: 100%;
+  max-width: var(--calendar-max-w);
+  background: var(--card-bg);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  position: relative;
+  margin-top: 28px;
+  animation: calendarEntrance 0.6s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+.body {
+  display: flex;
+  min-height: 340px;
+}
+
+@media (max-width: 767px) {
+  .body {
+    flex-direction: column;
+  }
+
+  .card {
+    margin-top: 20px;
+  }
+}
